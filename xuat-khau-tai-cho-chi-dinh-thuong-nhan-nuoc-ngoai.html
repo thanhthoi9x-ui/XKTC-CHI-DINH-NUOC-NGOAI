@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XNK Tại Chỗ — Chỉ Định Của Thương Nhân Nước Ngoài</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --navy-light: #243352;
+    --blue-accent: #3b7ddd;
+    --blue-pale: #e8f0fe;
+    --teal: #0d9488;
+    --teal-bg: #f0fdfa;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-400: #94a3b8;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --gray-800: #1e293b;
+    --gray-900: #0f172a;
+    --white: #ffffff;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--gray-800);
+    background: var(--gray-50);
+    line-height: 1.7;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white);
+    padding: 48px 24px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 40%;
+    background: linear-gradient(135deg, transparent 0%, rgba(59,125,221,0.08) 100%);
+    pointer-events: none;
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .header-tag {
+    display: inline-block;
+    background: rgba(59,125,221,0.2);
+    border: 1px solid rgba(59,125,221,0.3);
+    color: #93bbf5;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .header-sub {
+    font-size: 15px;
+    color: #93a5c4;
+    line-height: 1.6;
+    max-width: 640px;
+  }
+  .legal-refs {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .legal-ref {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #8da3c4;
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+
+  /* NAV */
+  .toc {
+    max-width: 960px;
+    margin: -20px auto 0;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .toc-inner {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  .toc-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gray-400);
+    margin-bottom: 12px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 4px;
+  }
+  .toc-link {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--gray-700);
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background 0.15s;
+  }
+  .toc-link:hover { background: var(--gray-100); }
+  .toc-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--blue-accent);
+    min-width: 18px;
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 48px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--gray-200);
+  }
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--navy);
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--gray-900);
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin: 28px 0 12px;
+  }
+  h3 .sub-num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--blue-accent);
+    margin-right: 6px;
+  }
+
+  p {
+    margin-bottom: 14px;
+    color: var(--gray-700);
+  }
+
+  /* TABLES */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 16px 0 20px;
+    border-radius: 8px;
+    border: 1px solid var(--gray-200);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: var(--white);
+  }
+  thead th {
+    background: var(--navy);
+    color: var(--white);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 12px 16px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) { background: var(--gray-50); }
+  td.label-col {
+    font-weight: 600;
+    color: var(--gray-800);
+    white-space: nowrap;
+    min-width: 160px;
+  }
+
+  /* CALLOUT BOXES */
+  .callout {
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .callout-title {
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .callout.warn {
+    background: var(--amber-bg);
+    border-left: 4px solid var(--amber);
+  }
+  .callout.warn .callout-title { color: var(--amber); }
+  .callout.danger {
+    background: var(--red-bg);
+    border-left: 4px solid var(--red);
+  }
+  .callout.danger .callout-title { color: var(--red); }
+  .callout.info {
+    background: var(--blue-pale);
+    border-left: 4px solid var(--blue-accent);
+  }
+  .callout.info .callout-title { color: var(--blue-accent); }
+  .callout.tip {
+    background: var(--teal-bg);
+    border-left: 4px solid var(--teal);
+  }
+  .callout.tip .callout-title { color: var(--teal); }
+
+  /* CODE / MONO */
+  code {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    background: var(--gray-100);
+    border: 1px solid var(--gray-200);
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  /* LISTS */
+  ul, ol {
+    margin: 10px 0 16px 20px;
+    color: var(--gray-700);
+  }
+  li { margin-bottom: 6px; }
+  li strong { color: var(--gray-800); }
+
+  /* VNACCS FIELD CARDS */
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .field-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .field-card .field-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy);
+    padding-top: 2px;
+  }
+  .field-card .field-value {
+    font-size: 14px;
+    color: var(--gray-700);
+    line-height: 1.6;
+  }
+  .field-card .field-value code {
+    font-size: 13px;
+  }
+  .field-card.highlight {
+    border-color: var(--blue-accent);
+    background: var(--blue-pale);
+  }
+
+  /* KEY POINT CARDS */
+  .key-points {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .key-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 20px;
+    position: relative;
+  }
+  .key-card::before {
+    content: attr(data-num);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--teal);
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .key-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 8px;
+  }
+  .key-card p {
+    font-size: 13.5px;
+    color: var(--gray-600);
+    margin: 0;
+  }
+
+  /* RISK LIST */
+  .risk-group {
+    margin: 16px 0;
+  }
+  .risk-group-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gray-600);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .risk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--gray-700);
+  }
+  .risk-icon {
+    color: var(--red);
+    font-size: 12px;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px 48px;
+  }
+  .footer-inner {
+    background: var(--gray-100);
+    border-radius: 10px;
+    padding: 20px 24px;
+    font-size: 13px;
+    color: var(--gray-600);
+    line-height: 1.7;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .header { padding: 32px 16px 28px; }
+    .toc, .main, .footer { padding-left: 16px; padding-right: 16px; }
+    .field-card { grid-template-columns: 1fr; gap: 4px; }
+    .key-points { grid-template-columns: 1fr; }
+    .toc-grid { grid-template-columns: 1fr; }
+    table { font-size: 12.5px; }
+    thead th, tbody td { padding: 8px 10px; }
+  }
+
+  @media print {
+    body { font-size: 12px; background: white; }
+    .header { background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .toc-inner, .field-card, .key-card, .callout { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-tag">Tài liệu tham khảo nội bộ</div>
+    <h1>Xuất Nhập Khẩu Tại Chỗ<br>Theo Chỉ Định Của Thương Nhân Nước Ngoài</h1>
+    <p class="header-sub">
+      Tổng hợp lưu ý về thủ tục hải quan, khai báo VNACCS, quản lý thuế XNK, thuế GTGT và rủi ro thực tế — cập nhật theo khung pháp lý áp dụng từ 01/07/2025.
+    </p>
+    <div class="legal-refs">
+      <span class="legal-ref">Luật 90/2025/QH15</span>
+      <span class="legal-ref">NĐ 167/2025/NĐ-CP</span>
+      <span class="legal-ref">NĐ 181/2025/NĐ-CP</span>
+      <span class="legal-ref">TT 121/2025/TT-BTC</span>
+      <span class="legal-ref">TT 103/2014/TT-BTC</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== TOC ===================== -->
+<nav class="toc">
+  <div class="toc-inner">
+    <div class="toc-title">Nội dung</div>
+    <div class="toc-grid">
+      <a href="#s1" class="toc-link"><span class="toc-num">1</span> Định nghĩa & Phạm vi áp dụng</a>
+      <a href="#s2" class="toc-link"><span class="toc-num">2</span> Điều kiện công nhận XNK tại chỗ</a>
+      <a href="#s3" class="toc-link"><span class="toc-num">3</span> Thủ tục hải quan</a>
+      <a href="#s4" class="toc-link"><span class="toc-num">4</span> Khai báo VNACCS — Tờ khai XK tại chỗ</a>
+      <a href="#s5" class="toc-link"><span class="toc-num">5</span> Quản lý thuế XK, NK</a>
+      <a href="#s6" class="toc-link"><span class="toc-num">6</span> Thuế GTGT — Điều kiện áp dụng 0%</a>
+      <a href="#s7" class="toc-link"><span class="toc-num">7</span> Thuế nhà thầu (FCT)</a>
+      <a href="#s8" class="toc-link"><span class="toc-num">8</span> Quy định chuyển tiếp</a>
+      <a href="#s9" class="toc-link"><span class="toc-num">9</span> Rủi ro thực tế thường gặp</a>
+      <a href="#s10" class="toc-link"><span class="toc-num">Σ</span> Tóm tắt 5 điểm trọng tâm</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== MAIN ===================== -->
+<main class="main">
+
+<!-- ===== 1. ĐỊNH NGHĨA ===== -->
+<section class="section" id="s1">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">Định Nghĩa & Phạm Vi Áp Dụng</div>
+  </div>
+
+  <h3><span class="sub-num">1.1</span> Định nghĩa theo Điều 47a Luật Hải quan</h3>
+  <p>Hàng hóa xuất khẩu, nhập khẩu tại chỗ là hàng hóa giao, nhận tại Việt Nam theo chỉ định của thương nhân nước ngoài theo hợp đồng mua bán, gia công, thuê, mượn giữa các doanh nghiệp Việt Nam với thương nhân nước ngoài.</p>
+
+  <h3><span class="sub-num">1.2</span> Thay đổi trọng yếu so với quy định cũ</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Nội dung</th><th>Trước 01/07/2025</th><th>Từ 01/07/2025</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label-col">Cấp quy định</td>
+          <td>Nghị định (Điều 35 NĐ 08/2015)</td>
+          <td><strong>Luật</strong> (Điều 47a Luật Hải quan)</td>
+        </tr>
+        <tr>
+          <td class="label-col">Điều kiện "hiện diện"</td>
+          <td>Thương nhân nước ngoài <strong>phải không có hiện diện</strong> tại VN</td>
+          <td><strong>Bỏ điều kiện này</strong> — không phân biệt có hay không có hiện diện</td>
+        </tr>
+        <tr>
+          <td class="label-col">Hình thức giao dịch</td>
+          <td>3 hình thức (bao gồm giao dịch ba bên)</td>
+          <td>Thu hẹp còn <strong>2 hình thức</strong> — mô hình hai bên</td>
+        </tr>
+        <tr>
+          <td class="label-col">Thuế suất GTGT 0%</td>
+          <td>Quy định tại Thông tư 219/2013</td>
+          <td>Luật hóa tại Điều 9 Luật Thuế GTGT, hướng dẫn tại NĐ 181/2025</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="sub-num">1.3</span> Hai hình thức XNK tại chỗ (NĐ 167/2025)</h3>
+  <ul>
+    <li><strong>(a)</strong> Hàng hóa gia công tại VN, được thương nhân nước ngoài đặt gia công rồi bán hoặc chuyển giao cho tổ chức, cá nhân tại VN.</li>
+    <li><strong>(b)</strong> Hàng hóa mua bán, thuê, mượn giữa DN Việt Nam với thương nhân nước ngoài, được thương nhân nước ngoài chỉ định giao, nhận hàng hóa với DN tại VN.</li>
+  </ul>
+
+  <div class="callout info">
+    <div class="callout-title">ℹ Lưu ý</div>
+    Hình thức mua bán ba bên (điểm c khoản 1 Điều 35 cũ) đã bị bãi bỏ về cấu trúc điều khoản. Tuy nhiên bản chất giao dịch theo hình thức (b) vẫn bao trùm trường hợp này — điều khác biệt là không còn yêu cầu "không có hiện diện".
+  </div>
+</section>
+
+<!-- ===== 2. ĐIỀU KIỆN ===== -->
+<section class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">Điều Kiện Để Được Công Nhận Là XNK Tại Chỗ</div>
+  </div>
+
+  <p>Không phải mọi giao dịch "bán cho nước ngoài nhưng giao tại Việt Nam" đều đương nhiên là xuất khẩu tại chỗ. Hồ sơ phải chứng minh đúng bản chất giao dịch.</p>
+
+  <h3><span class="sub-num">2.1</span> Hồ sơ quan hệ giao dịch rõ ràng</h3>
+  <ul>
+    <li><strong>Hợp đồng xuất khẩu</strong> giữa DN VN (bên bán) và thương nhân nước ngoài (bên mua), trong đó có điều khoản chỉ định giao hàng cho DN nhận hàng tại VN.</li>
+    <li><strong>Hợp đồng mua bán hoặc hợp đồng gia công</strong> giữa thương nhân nước ngoài và DN nhận hàng tại VN.</li>
+    <li><strong>Văn bản / Thông báo chỉ định giao nhận:</strong> Thể hiện rõ tên, mã số thuế, địa chỉ của bên nhận hàng tại VN, địa điểm giao hàng.</li>
+  </ul>
+
+  <h3><span class="sub-num">2.2</span> Nghĩa vụ chủ động thông báo (quy định mới)</h3>
+  <div class="callout warn">
+    <div class="callout-title">⚠ Bắt buộc</div>
+    Địa điểm, thời hạn, phương thức giao nhận hàng hóa thực hiện theo chỉ định của thương nhân nước ngoài và <strong>phải thông báo cho cơ quan hải quan</strong> khi làm thủ tục hải quan hoặc trước thời điểm thực hiện việc giao nhận hàng hóa. (NĐ 167/2025)
+  </div>
+</section>
+
+<!-- ===== 3. THỦ TỤC HẢI QUAN ===== -->
+<section class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">Thủ Tục Hải Quan</div>
+  </div>
+
+  <h3><span class="sub-num">3.1</span> Nguyên tắc chung</h3>
+  <ul>
+    <li>Hàng hóa XNK tại chỗ <strong>bắt buộc làm thủ tục hải quan</strong>, chịu kiểm tra, giám sát hải quan.</li>
+    <li>Được linh hoạt: giao nhận hàng trước — làm thủ tục sau, hoặc làm thủ tục trước — giao nhận hàng sau.</li>
+    <li>Giám sát hải quan kéo dài từ khi giao nhận hàng đến khi hoàn thành thủ tục (hoặc ngược lại).</li>
+    <li>Giao dịch <strong>chỉ được coi là hoàn thành</strong> khi cả tờ khai XK tại chỗ và tờ khai NK tại chỗ đều đã hoàn thành thủ tục.</li>
+  </ul>
+
+  <h3><span class="sub-num">3.2</span> Quy trình từng bước</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th style="width:60px">Bước</th><th>Nội dung</th><th style="width:130px">Bên thực hiện</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1</strong></td><td>Đăng ký tờ khai XK tại chỗ — khai rõ loại hình, địa điểm Chi cục HQ làm thủ tục NK, các chỉ tiêu quản lý</td><td>Bên xuất khẩu</td></tr>
+        <tr><td><strong>2</strong></td><td>Giao hàng cho bên nhận theo chỉ định của thương nhân nước ngoài (sau khi tờ khai XK được thông quan/giải phóng hàng, hoặc trước nếu áp dụng cơ chế giao trước — khai sau)</td><td>Bên xuất khẩu</td></tr>
+        <tr><td><strong>3</strong></td><td>Lập, lưu chứng từ giao nhận hàng thực tế: ghi rõ số lượng, chủng loại, thời gian, địa điểm giao nhận</td><td>Hai bên</td></tr>
+        <tr><td><strong>4</strong></td><td>Đăng ký tờ khai NK tại chỗ đối ứng — khai tham chiếu chính xác số tờ khai XK</td><td>Bên nhập khẩu</td></tr>
+        <tr><td><strong>5</strong></td><td>Đưa hàng vào sản xuất / tiêu thụ sau khi tờ khai NK được thông quan</td><td>Bên nhập khẩu</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="sub-num">3.3</span> Thời hạn hoàn tất tờ khai đối ứng — mốc 15 ngày</h3>
+  <p>Bên nhập khẩu tại chỗ <strong>phải hoàn thành tờ khai NK đối ứng trong vòng 15 ngày</strong> kể từ ngày tờ khai XK được thông quan hoặc giải phóng hàng. TT 121/2025/TT-BTC đã có quy định mới — không nên dùng máy móc cách tính "15 ngày làm việc" trong quy trình cũ.</p>
+
+  <div class="callout danger">
+    <div class="callout-title">⛔ Hệ quả nếu quá hạn</div>
+    <ul style="margin:8px 0 0 16px">
+      <li>Tờ khai XK có thể bị hủy hoặc xử lý theo diện quá hạn.</li>
+      <li>Nguy cơ bị xử phạt vi phạm hành chính.</li>
+      <li>Bên NK phải mở tờ khai mới, kê khai và nộp đủ thuế.</li>
+      <li>Bên XK gặp rủi ro không đủ hồ sơ áp dụng thuế GTGT 0%.</li>
+    </ul>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">✦ Khuyến nghị</div>
+    Quy định ngay trong hợp đồng: trách nhiệm cung cấp số tờ khai, thời hạn mở tờ khai đối ứng, và điều khoản bồi hoàn thiệt hại thuế nếu bên nhận hàng thực hiện chậm.
+  </div>
+</section>
+
+<!-- ===== 4. KHAI BÁO VNACCS ===== -->
+<section class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-title">Khai Báo VNACCS — Tờ Khai Xuất Khẩu Tại Chỗ</div>
+  </div>
+
+  <h3><span class="sub-num">4.1</span> Các chỉ tiêu trên tờ khai XK tại chỗ</h3>
+  <div class="field-grid">
+    <div class="field-card highlight">
+      <div class="field-label">Người nhập khẩu (Người mua)</div>
+      <div class="field-value">
+        Khai <strong>tên thương nhân nước ngoài</strong> (bên mua hàng ở nước ngoài).
+        <br>Ghi tên bên được chỉ định nhận hàng tại Việt Nam vào ô <strong>"Phần ghi chú"</strong>.
+        <br><em style="color:var(--blue-accent);font-size:13px">→ Đây là điểm mấu chốt: người mua khai là thương nhân nước ngoài, bên thực nhận hàng tại VN đưa xuống phần ghi chú.</em>
+      </div>
+    </div>
+    <div class="field-card">
+      <div class="field-label">Người xuất khẩu</div>
+      <div class="field-value">Nhập tên người xuất khẩu / tên của người chỉ định xuất khẩu.</div>
+    </div>
+    <div class="field-card highlight">
+      <div class="field-label">Mã địa điểm nhận hàng cuối cùng (Ô 1)</div>
+      <div class="field-value">Nhập <code>VNZZZ</code></div>
+    </div>
+    <div class="field-card">
+      <div class="field-label">Tên địa điểm nhận hàng cuối cùng (Ô 2)</div>
+      <div class="field-value">Nhập tên kho hàng của <strong>công ty nhập khẩu</strong> (bên nhận hàng tại VN).</div>
+    </div>
+    <div class="field-card">
+      <div class="field-label">Tên địa điểm xếp hàng (Ô 2)</div>
+      <div class="field-value">Nhập tên kho hàng của <strong>công ty xuất khẩu</strong> (bên giao hàng).</div>
+    </div>
+    <div class="field-card highlight">
+      <div class="field-label">Số quản lý nội bộ / Ghi chú mã loại hình</div>
+      <div class="field-value">Ghi <code>#&XKTC</code></div>
+    </div>
+  </div>
+
+  <h3><span class="sub-num">4.2</span> Tờ khai NK tại chỗ đối ứng</h3>
+  <div class="field-grid">
+    <div class="field-card highlight">
+      <div class="field-label">Số quản lý nội bộ</div>
+      <div class="field-value">Ghi <code>#&NKTC#&[Số tờ khai XKTC đối ứng]</code></div>
+    </div>
+  </div>
+
+  <h3><span class="sub-num">4.3</span> Mã loại hình tham khảo</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Loại</th><th>Bên XK tại chỗ</th><th>Bên NK tại chỗ</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label-col">Kinh doanh</td>
+          <td><code>B11</code></td>
+          <td><code>A11</code>, <code>A12</code></td>
+        </tr>
+        <tr>
+          <td class="label-col">Sản xuất XK</td>
+          <td><code>E62</code> (sản phẩm SXXK)</td>
+          <td><code>E31</code> (nguyên liệu SXXK)</td>
+        </tr>
+        <tr>
+          <td class="label-col">Gia công</td>
+          <td><code>E52</code> (sản phẩm gia công)</td>
+          <td><code>E21</code> (nguyên liệu gia công)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3><span class="sub-num">4.4</span> Chứng từ xuất hàng</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Thời điểm</th><th>Chứng từ sử dụng</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label-col">Khi xuất giao hàng làm thủ tục HQ</td>
+          <td>Phiếu xuất kho kiêm vận chuyển nội bộ (NĐ 123/2020/NĐ-CP)</td>
+        </tr>
+        <tr>
+          <td class="label-col">Sau khi hoàn tất thủ tục HQ xuất khẩu</td>
+          <td>Hóa đơn GTGT (thuế suất 0%) hoặc Hóa đơn thương mại / Hóa đơn bán hàng</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-title">ℹ Tóm tắt 3 điểm cần nhớ khi khai VNACCS</div>
+    <strong>①</strong> Khai thương nhân nước ngoài là "Người nhập khẩu" — đẩy bên nhận hàng được chỉ định tại VN xuống ô "Phần ghi chú".<br>
+    <strong>②</strong> Mã địa điểm nhận hàng cuối cùng: <code>VNZZZ</code>.<br>
+    <strong>③</strong> Ghi <code>#&XKTC</code> tại ô Số quản lý nội bộ để đánh dấu loại hình XK tại chỗ.
+  </div>
+</section>
+
+<!-- ===== 5. QUẢN LÝ THUẾ XK, NK ===== -->
+<section class="section" id="s5">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div class="section-title">Quản Lý Thuế Xuất Khẩu, Nhập Khẩu</div>
+  </div>
+
+  <h3><span class="sub-num">5.1</span> Nghĩa vụ thuế của từng bên</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Nghĩa vụ</th><th>Bên XK tại chỗ</th><th>Bên NK tại chỗ</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="label-col">Thuế xuất khẩu</td><td>Kê khai nếu mặt hàng thuộc diện chịu thuế XK</td><td>—</td></tr>
+        <tr><td class="label-col">Thuế nhập khẩu</td><td>—</td><td>Kê khai, nộp theo biểu thuế NK</td></tr>
+        <tr><td class="label-col">Thuế GTGT hàng NK</td><td>—</td><td>Kê khai, nộp</td></tr>
+        <tr><td class="label-col">Thuế TTĐB, BVMT, phòng vệ TM</td><td>—</td><td>Kê khai nếu phát sinh</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠ Nguyên tắc then chốt</div>
+    Hàng không đi qua biên giới <strong>không có nghĩa</strong> bên NK tại chỗ được miễn thuế NK. Miễn thuế chỉ áp dụng khi đáp ứng đúng trường hợp miễn thuế cụ thể (nhập để SXXK, gia công, DNCX...) và đầy đủ điều kiện quản lý, chứng từ.
+  </div>
+
+  <h3><span class="sub-num">5.2</span> Lưu ý về nguyên liệu miễn thuế</h3>
+  <p>Nếu hàng được sản xuất từ nguyên liệu NK miễn thuế hoặc không chịu thuế, cần kiểm tra kỹ:</p>
+  <ul>
+    <li>Mục đích sử dụng nguyên liệu có phù hợp không.</li>
+    <li>Định mức và báo cáo quyết toán có đầy đủ không.</li>
+    <li>Sản phẩm XK tại chỗ có đáp ứng điều kiện xử lý thuế không.</li>
+    <li>Nghĩa vụ thông báo tờ khai NK đối ứng đã hoàn tất chưa.</li>
+    <li>Trường hợp phải chuyển đổi mục đích sử dụng và nộp lại thuế.</li>
+  </ul>
+
+  <div class="callout danger">
+    <div class="callout-title">⛔ Không nên</div>
+    Kết luận "đã có tờ khai XK tại chỗ thì nguyên liệu đương nhiên được miễn thuế" — quyền miễn thuế còn phụ thuộc loại hình và việc hoàn tất đầy đủ chuỗi hồ sơ đối ứng.
+  </div>
+
+  <h3><span class="sub-num">5.3</span> Đối chiếu liên ngành</h3>
+  <p>Cơ quan hải quan định kỳ chuyển danh sách tờ khai NK tại chỗ đã thông quan cho cơ quan thuế quản lý trực tiếp bên NK để đối chiếu. DN cần chủ động đảm bảo tính nhất quán giữa hồ sơ hải quan và hồ sơ kê khai thuế nội địa.</p>
+</section>
+
+<!-- ===== 6. THUẾ GTGT ===== -->
+<section class="section" id="s6">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div class="section-title">Thuế GTGT — Điều Kiện Áp Dụng Thuế Suất 0%</div>
+  </div>
+
+  <h3><span class="sub-num">6.1</span> Cơ sở pháp lý</h3>
+  <p>Luật 90/2025/QH15 sửa đổi điểm a khoản 1 Điều 9 Luật Thuế GTGT số 48/2024/QH15, quy định rõ thuế suất 0% áp dụng cho hàng hóa xuất khẩu <strong>bao gồm hàng hóa xuất khẩu tại chỗ</strong>. Điều kiện cụ thể tại Điều 18 NĐ 181/2025/NĐ-CP.</p>
+
+  <h3><span class="sub-num">6.2</span> Bộ hồ sơ bắt buộc</h3>
+  <p>Thuế suất 0% <strong>không tự động</strong> — phải đáp ứng đầy đủ:</p>
+  <ol>
+    <li><strong>Hợp đồng bán hàng hoặc hợp đồng gia công</strong> ký với thương nhân nước ngoài.</li>
+    <li><strong>Điều khoản hoặc văn bản chỉ định giao hàng</strong> cho DN tại VN.</li>
+    <li><strong>Tờ khai hải quan đối ứng đã hoàn thành thủ tục</strong> — cả tờ khai XK tại chỗ và tờ khai NK tại chỗ đều phải khớp và thông quan.</li>
+    <li><strong>Biên bản giao nhận, phiếu xuất kho</strong> — ghi rõ số lượng, chủng loại, thời gian, địa điểm.</li>
+    <li><strong>Hóa đơn lập đúng quy định</strong> — thể hiện người mua là thương nhân nước ngoài, thông tin DN nhận hàng tại VN.</li>
+    <li><strong>Chứng từ thanh toán không dùng tiền mặt qua ngân hàng</strong> — tiền hàng phải được chuyển từ tài khoản ở nước ngoài của thương nhân nước ngoài vào tài khoản DN xuất khẩu tại VN.</li>
+    <li><strong>Đối chiếu nhất quán</strong> — số lượng, trị giá, mã hàng giữa hợp đồng, hóa đơn, chứng từ giao nhận và hai tờ khai phải khớp.</li>
+  </ol>
+
+  <div class="callout danger">
+    <div class="callout-title">⛔ Hệ quả nếu thiếu hồ sơ</div>
+    Thiếu một trong các hồ sơ bắt buộc → phải kê khai, nộp thuế GTGT như hàng tiêu thụ nội địa (8% hoặc 10% tùy mặt hàng). Cơ quan thuế bác thuế suất 0% và truy thu kèm tiền phạt chậm nộp.
+  </div>
+
+  <h3><span class="sub-num">6.3</span> Lưu ý về thanh toán</h3>
+  <ul>
+    <li><strong>Không chấp nhận</strong> thanh toán tiền mặt hoặc chuyển khoản từ tài khoản nội địa của bên thứ ba — trừ khi có thỏa thuận ủy quyền thanh toán hợp lệ trong hợp đồng, phù hợp pháp luật ngoại hối.</li>
+    <li>Hồ sơ thanh toán bằng ngoại tệ tự do chuyển đổi hoặc hồ sơ thanh toán thay, bù trừ, ủy quyền cần được chuẩn bị đầy đủ từ đầu.</li>
+  </ul>
+</section>
+
+<!-- ===== 7. THUẾ NHÀ THẦU ===== -->
+<section class="section" id="s7">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <div class="section-title">Thuế Nhà Thầu (FCT)</div>
+  </div>
+
+  <p>Đây là yếu tố thường bị bỏ sót trong thực tế.</p>
+  <p>Giao dịch mà thương nhân nước ngoài mua hàng tại VN và bán lại / chỉ định giao cho DN khác tại VN có thể thuộc đối tượng chịu thuế nhà thầu theo TT 103/2014/TT-BTC.</p>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠ Nghĩa vụ của bên NK tại chỗ</div>
+    <ul style="margin:8px 0 0 16px">
+      <li>Khấu trừ, kê khai và nộp thay thuế TNDN nhà thầu (thường 1%) và thuế GTGT nhà thầu <strong>trước khi thanh toán</strong> tiền hàng cho thương nhân nước ngoài.</li>
+      <li>Cần xem xét cụ thể từng giao dịch để xác định nghĩa vụ FCT, đặc biệt khi thương nhân nước ngoài có thu nhập phát sinh tại VN từ chuỗi mua bán này.</li>
+    </ul>
+  </div>
+
+  <p>DN gia công/SXXK khi chuyển bán tại chỗ phải kiểm soát chặt định mức nguyên vật liệu cấu thành và điều kiện miễn thuế NK ban đầu, tránh bị cơ quan hải quan ấn định thuế đối với phần nguyên liệu cấu thành chưa được xuất khẩu ra khỏi lãnh thổ VN.</p>
+</section>
+
+<!-- ===== 8. QUY ĐỊNH CHUYỂN TIẾP ===== -->
+<section class="section" id="s8">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <div class="section-title">Quy Định Chuyển Tiếp</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Trường hợp</th><th>Xử lý</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label-col">Tờ khai đã đăng ký nhưng chưa hoàn thành trước 01/07/2025</td>
+          <td>Được áp dụng quy định mới tại Luật 90/2025/QH15</td>
+        </tr>
+        <tr>
+          <td class="label-col">Tờ khai đã hoàn thành trước 01/07/2025</td>
+          <td>Áp dụng quy định tại thời điểm hoàn thành. Nếu thương nhân nước ngoài khi đó không đáp ứng điều kiện "không có hiện diện tại VN" → giao dịch không được coi là XNK tại chỗ, phải xử lý thuế theo hàng nội địa.</td>
+        </tr>
+        <tr>
+          <td class="label-col">Hồ sơ hoàn thuế NK</td>
+          <td>Tờ khai NK tại chỗ đề nghị hoàn thuế phải đảm bảo quy định của Luật 90/2025 và Điều 35 NĐ 08/2015 (sửa đổi bởi NĐ 167/2025).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== 9. RỦI RO ===== -->
+<section class="section" id="s9">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <div class="section-title">Rủi Ro Thực Tế Thường Gặp</div>
+  </div>
+
+  <div class="risk-group">
+    <div class="risk-group-title">Về hồ sơ giao dịch</div>
+    <div class="risk-item"><span class="risk-icon">✕</span> Hợp đồng chỉ ghi "giao tại Việt Nam" nhưng không nêu rõ DN nhận hàng cụ thể.</div>
+    <div class="risk-item"><span class="risk-icon">✕</span> Không có văn bản chứng minh thương nhân nước ngoài đã chỉ định giao hàng.</div>
+    <div class="risk-item"><span class="risk-icon">✕</span> Hóa đơn, hợp đồng, tờ khai và biên bản giao nhận khác nhau về tên hàng, số lượng hoặc trị giá.</div>
+  </div>
+
+  <div class="risk-group">
+    <div class="risk-group-title">Về thủ tục hải quan</div>
+    <div class="risk-item"><span class="risk-icon">✕</span> Khai sai hoặc không liên kết số tờ khai XK — NK đối ứng.</div>
+    <div class="risk-item"><span class="risk-icon">✕</span> Giao hàng trước khi tờ khai XK được thông quan (khi không áp dụng cơ chế giao trước — khai sau).</div>
+    <div class="risk-item"><span class="risk-icon">✕</span> Bên nhận đưa hàng vào sử dụng trước khi thông quan NK.</div>
+    <div class="risk-item"><span class="risk-icon">✕</span> Mở tờ khai NK đối ứng quá hạn 15 ngày.</div>
+  </div>
+
+  <div class="risk-group">
+    <div class="risk-group-title">Về thuế</div>
+    <div class="risk-item"><span class="risk-icon">✕</span> Áp dụng GTGT 0% chỉ dựa vào việc người mua là thương nhân nước ngoài, trong khi hồ sơ hải quan chưa hoàn tất.</div>
+    <div class="risk-item"><span class="risk-icon">✕</span> Người nhận hàng tại VN thanh toán thay nhưng không có ủy quyền hợp lệ.</div>
+    <div class="risk-item"><span class="risk-icon">✕</span> Không xem xét nghĩa vụ thuế nhà thầu (FCT) đối với thu nhập của thương nhân nước ngoài.</div>
+    <div class="risk-item"><span class="risk-icon">✕</span> DN gia công/SXXK chuyển bán tại chỗ nhưng không kiểm soát định mức NVL cấu thành → bị ấn định thuế.</div>
+  </div>
+</section>
+
+<!-- ===== TÓM TẮT ===== -->
+<section class="section" id="s10">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--teal)">Σ</div>
+    <div class="section-title">Tóm Tắt — 5 Điểm Trọng Tâm</div>
+  </div>
+
+  <div class="key-points">
+    <div class="key-card" data-num="1">
+      <h4>Xác định đúng bản chất giao dịch</h4>
+      <p>Đảm bảo hồ sơ chứng minh đầy đủ quan hệ DN xuất khẩu — thương nhân nước ngoài — DN nhận hàng tại VN. Từ 01/07/2025 không còn yêu cầu "không có hiện diện" nhưng vẫn phải có chỉ định giao hàng rõ ràng.</p>
+    </div>
+    <div class="key-card" data-num="2">
+      <h4>Hoàn tất hai tờ khai đối ứng trong 15 ngày</h4>
+      <p>Mốc sống còn — quá hạn ảnh hưởng đồng thời cả bên XK (mất GTGT 0%) và bên NK (phải kê khai lại, nộp thuế, có thể bị phạt).</p>
+    </div>
+    <div class="key-card" data-num="3">
+      <h4>Đủ bộ hồ sơ cho GTGT 0%</h4>
+      <p>Hợp đồng + chỉ định giao hàng + hai tờ khai đối ứng đã thông quan + hóa đơn + biên bản giao nhận + thanh toán qua ngân hàng quốc tế. Thiếu một → nộp GTGT nội địa.</p>
+    </div>
+    <div class="key-card" data-num="4">
+      <h4>Quản lý thuế NK và miễn thuế</h4>
+      <p>Bên NK tại chỗ vẫn phải kê khai thuế NK — chỉ được miễn khi đáp ứng đúng điều kiện theo loại hình. NVL miễn thuế phải kiểm soát định mức và quyết toán.</p>
+    </div>
+    <div class="key-card" data-num="5">
+      <h4>Không bỏ sót thuế nhà thầu</h4>
+      <p>Xem xét nghĩa vụ FCT đối với thu nhập của thương nhân nước ngoài trong chuỗi mua bán tại VN — bên NK tại chỗ có trách nhiệm khấu trừ và nộp thay.</p>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-title">✦ Khuyến nghị chung</div>
+    Nội dung này nên được rà soát theo từng hợp đồng và loại hình nguyên liệu cụ thể, vì nghĩa vụ thuế có thể khác đáng kể giữa hàng kinh doanh thông thường, hàng gia công và hàng sản xuất xuất khẩu. Khi phát sinh trường hợp phức tạp, nên gửi văn bản hỏi cơ quan hải quan / thuế quản lý trực tiếp để có trả lời chính thức.
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <strong>Tài liệu tham khảo nội bộ</strong> — Tổng hợp từ các nguồn hướng dẫn của cơ quan chức năng, Luật 90/2025/QH15, NĐ 167/2025, NĐ 181/2025, TT 121/2025, TT 103/2014 và thực tiễn vận hành. Không thay thế ý kiến pháp lý chính thức. Cần rà soát lại khi có văn bản hướng dẫn mới.
+  </div>
+</footer>
+
+</body>
+</html>
